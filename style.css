@@ -1,0 +1,79 @@
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #222;
+    color: white;
+    font-family: sans-serif;
+}
+
+#game-container {
+    width: 800px;
+    height: 600px;
+    border: 3px solid #ccc;
+    position: relative;
+    overflow: hidden; /* ノーツがはみ出さないように */
+    background-color: #000;
+}
+
+#game-area {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* ★追加: カウントダウン表示のスタイル */
+#countdown-display {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 80px;
+    color: #fff;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    z-index: 100; /* 最前面に表示 */
+    display: none; /* 初期は非表示 */
+}
+
+/* 判定ラインの視覚化 (画面下部付近に配置) */
+#hit-line {
+    position: absolute;
+    top: 500px; /* 判定の基準となるY座標 */
+    width: 100%;
+    height: 5px;
+    background-color: rgba(255, 255, 255, 0.5);
+    z-index: 5;
+}
+
+/* プレイヤーの縦長バー */
+#player-board {
+    position: absolute;
+    top: 450px; 
+    width: 5px; /* ★修正: バーの幅を細く */
+    height: 100px; /* バーの高さ */
+    background-color: #00f;
+    border-radius: 1px; /* 幅に合わせて調整 */
+    transform: translateX(-50%); 
+    z-index: 15; 
+}
+
+/* ノーツの基本スタイル */
+.note {
+    position: absolute;
+    top: -20px; /* ★修正: ノーツの高さに合わせて調整 */
+    width: 20px; /* ★修正: ノーツの幅を小さく */
+    height: 20px; /* ★修正: ノーツの高さを小さく */
+    background-color: #f00;
+    border-radius: 50%; /* 球体にする */
+    z-index: 10;
+}
+
+#info-panel {
+    margin-left: 20px;
+    padding: 20px;
+    background-color: #333;
+    border-radius: 10px;
+}

@@ -1,0 +1,11 @@
+{
+    "title": "Sample Tune 1",
+    "bpm": 120,
+    "offset": 0.5,
+    "notes": [
+        {"time": 1.0, "positionX": 0.2},
+        {"time": 1.5, "positionX": 0.8},
+        {"time": 2.0, "positionX": 0.5},
+        {"time": 2.5, "positionX": 0.5}
+    ]
+}

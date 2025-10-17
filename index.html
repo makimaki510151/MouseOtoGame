@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webリズムゲーム</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="game-area">
+            <div id="countdown-display"></div> 
+            
+            <div id="hit-line"></div>
+            <div id="player-board"></div>
+            </div>
+    </div>
+
+    <div id="info-panel">
+        <h2>Web リズムゲーム</h2>
+
+        <div id="mode-select-panel">
+            <button id="mode-game-button">🎶 ゲームモード</button>
+            <button id="mode-create-button">📝 JSON生成モード</button>
+        </div>
+        <hr>
+
+        <div id="game-panel" style="display: block;">
+            <p>スコア: <span id="score">0</span></p>
+            <p>コンボ: <span id="combo">0</span></p>
+            <p>
+                曲選択: 
+                <select id="song-select">
+                    <option value="data/song1.json" data-audio-src="audio/song1.mp3">Song 1</option>
+                    <option value="data/song2.json" data-audio-src="audio/song2.mp3">Song 2</option>
+                </select>
+                <button id="start-button">スタート</button>
+            </p>
+        </div>
+
+        <div id="create-panel" style="display: none;">
+            <h3>JSON生成モード</h3>
+            <p>曲を選択し、「記録開始」後、<br>ゲームエリアのクリックがノーツになります。</p>
+            <p>
+                曲選択: 
+                <select id="create-song-select">
+                    </select>
+                <button id="record-button">記録開始</button>
+                <button id="download-button" disabled>JSON出力</button>
+            </p>
+            <p>記録されたノーツ数: <span id="recorded-notes-count">0</span></p>
+            <p>
+                <button id="clear-notes-button">ノーツをクリア</button>
+            </p>
+        </div>
+        
+        <p>
+            音量調節: 
+            <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.5">
+            <span id="volume-value">50%</span>
+        </p>
+    </div>
+
+    <audio id="game-audio" preload="auto"></audio>
+    <audio id="hit-se" src="audio/hit.wav" preload="auto"></audio>
+
+    <script src="game.js"></script>
+</body>
+</html>
